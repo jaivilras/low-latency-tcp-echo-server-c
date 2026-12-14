@@ -1,13 +1,19 @@
-CC = gcc
-CFLAGS = -Wall -O2
-SRC = src/server.c
-INC = -Iinclude
+CC      ?= gcc
+CFLAGS  ?= -O2 -Wall -Wextra -std=c11
+CFLAGS  += -Iinclude
+
 TARGET = echo_server
+BENCH  = bench
 
-all: $(TARGET)
+.PHONY: all clean
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) $(INC) -o $(TARGET)
+all: $(TARGET) $(BENCH)
+
+$(TARGET): src/server.c include/server.h
+	$(CC) $(CFLAGS) $< -o $@
+
+$(BENCH): tools/bench.c
+	$(CC) $(CFLAGS) $< -o $@
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) $(BENCH)

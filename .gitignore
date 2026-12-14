@@ -1,0 +1,4 @@
+echo_server
+bench
+input_reader
+*.o
